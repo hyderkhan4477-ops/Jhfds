@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Video Tap Show Below</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  background:#000;
+  font-family:sans-serif;
+}
+
+/* VIDEO TOP */
+#videoBox{
+  position:fixed;
+  top:0;
+  width:100%;
+  max-width:420px;
+  height:220px;
+  background:#000;
+  z-index:100;
+}
+
+#videoBox video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* Loading Spinner */
+#loader{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,0.6);
+  z-index:4;
+  display:none;
+}
+
+.spinner{
+  width:50px;
+  height:50px;
+  border:5px solid rgba(255,255,255,.3);
+  border-top:5px solid #fff;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+
+#clickLayer{
+  position:absolute;
+  inset:0;
+  z-index:5;
+}
+
+/* BELOW SECTION */
+#below{
+  margin-top:220px;
+  padding:10px;
+}
+
+.ad{
+  height:250px;
+  margin-bottom:15px;
+}
+
+iframe{
+  width:100%;
+  height:100%;
+  border:0;
+}
+</style>
+</head>
+
+<body>
+
+<div id="videoBox">
+
+  <video id="vid"
+         controls
+         autoplay
+         muted
+         playsinline
+         preload="auto"
+         controlsList="nodownload">
+    <source src="https://files.catbox.moe/jtaaci.mp4" type="video/mp4">
+  </video>
+
+  <div id="loader"><div class="spinner"></div></div>
+  <div id="clickLayer"></div>
+
+</div>
+
+<div id="below"></div>
+
+<script>
+const video = document.getElementById("vid");
+const clickLayer = document.getElementById("clickLayer");
+const below = document.getElementById("below");
+const loader = document.getElementById("loader");
+
+const links = [
+  "https://coralcanarydepend.com/wtms0qr651?key=7d62efbbc79f98f34c0662a47b64c0cb",
+  "https://coralcanarydepend.com/ag8xq420cz?key=06192c4bc8ef304d2fd6c0368b800606",
+  "https://coralcanarydepend.com/rfi0gemftc?key=e7951f8e56a0e6a41350d6a76b781333",
+  "https://coralcanarydepend.com/cgcjpu5zp?key=2ac4ebbf9fcc067d7ef13ecaa5a34cfc",
+  "https://coralcanarydepend.com/shkcz5wua?key=d1ae2459e7dbf0cce87b2411365abc37",
+  "https://coralcanarydepend.com/ucdcpsem9?key=c1fba2cc067a1c13ded407d4adf86fda",
+  "https://coralcanarydepend.com/tbrviwe96?key=50503cc847f2259babdd41e42c943304",
+  "https://coralcanarydepend.com/h6rk5qyih?key=4be499a9dcb39e58acc31dd51e21ed68",
+  "https://coralcanarydepend.com/ujepi5j0n?key=89a53b63149c86661ace0c9b0210ecb8",
+  "https://coralcanarydepend.com/af4pt5bp?key=f5acdcf15093f90d6e7341d85c74cb2b"
+];
+
+let clickCount = 0;
+
+/* Auto play 5 seconds */
+video.addEventListener("loadeddata", ()=>{
+  video.play();
+  setTimeout(()=>{
+    video.pause();
+    loader.style.display = "flex"; // show spinner
+  },5000);
+});
+
+/* Click → show 1 ad */
+clickLayer.addEventListener("click", function(){
+
+  if(clickCount < links.length){
+
+    const adDiv = document.createElement("div");
+    adDiv.className = "ad";
+
+    const iframe = document.createElement("iframe");
+    iframe.src = links[clickCount];
+
+    adDiv.appendChild(iframe);
+    below.appendChild(adDiv);
+
+    clickCount++;
+
+    if(clickCount === 10){
+      loader.style.display = "none";
+      video.play(); // full play
+    }
+  }
+
+});
+</script>
+
+</body>
+</html>
